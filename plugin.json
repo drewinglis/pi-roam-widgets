@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "drewinglis.widgets",
+	"version": "0.1.0",
+	"title": "Widget tray",
+	"description": "A tray of small widgets beside a session's chat, which other plugins add to. It shows while the chat is the only view open.",
+	"icon": "dock_to_right",
+	"requires": ["pi.coding", "pi.transcript"]
+}
