@@ -93,7 +93,11 @@ it("shows the widgets that draw something, in order, beside the chat and never o
 	const field = await box(`document.querySelector("[data-composer-field]")`);
 	const tray = await box(TRAY);
 	assert.ok(field.right <= tray.left, `the composer ends at ${field.right}, the tray starts at ${tray.left}`);
-	assert.ok(tray.right <= WIDE.width && tray.top >= 0 && tray.bottom <= WIDE.height);
+	assert.deepEqual([tray.top, tray.right, tray.bottom], [0, WIDE.width, WIDE.height], "a panel to the window's edges");
+	const tabs = await box(`document.querySelector("[data-pane-tabs]")`);
+	const band = await box(`document.querySelector("[data-widgets-band]")`);
+	assert.equal(band.bottom, tabs.bottom, "the line below the tabs goes on over the tray");
+	assert.equal(tabs.right, tray.left);
 
 	await draw("none");
 	await page.browser.wait(`!${shows(FIRST)}`);
@@ -125,7 +129,7 @@ it("hides where the chat would get too narrow", { skip }, async () => {
 	await page.browser.wait(shows(FIRST));
 });
 
-it("keeps a widget's error to its card", { skip }, async () => {
+it("keeps a widget's error to its own section", { skip }, async () => {
 	await page.browser.wait(shows(FIRST));
 	await draw("bad");
 	await page.browser.wait(`document.body.innerText.includes("This widget stopped working.")`);

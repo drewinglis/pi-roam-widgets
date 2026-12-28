@@ -37,11 +37,10 @@ function Latest({ session }: WidgetProps) {
 }
 ```
 
-- The tray draws the card and its heading, and your component what is in it. While it draws no element, the card doesn't
-  show.
-- `order` sorts the cards, the lowest on top.
+- The tray draws the heading, and your component what is below it. While it draws no element, the widget doesn't show.
+- `order` sorts the widgets, the lowest on top.
 - The component mounts only while the tray shows, so keep nothing in it that must last.
-- An error in it stays in its card.
+- An error in it stays in its own section.
 
 Don't name `drewinglis.widgets` in your `plugin.json`'s `requires`: without the tray, your widget isn't drawn, and the rest
 of your plugin works. Where it was never installed, Pi Roam notes once per page load that nothing serves
