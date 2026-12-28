@@ -44,7 +44,8 @@ function Latest({ session }: WidgetProps) {
 - An error in it stays in its card.
 
 Don't name `drewinglis.widgets` in your `plugin.json`'s `requires`: without the tray, your widget isn't drawn, and the rest
-of your plugin works.
+of your plugin works. Where it was never installed, Pi Roam notes once per page load that nothing serves
+`drewinglis.widgets.widgets`, which is harmless.
 
 ## Limits
 
