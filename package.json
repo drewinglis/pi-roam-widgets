@@ -1,6 +1,6 @@
 {
 	"name": "pi-roam-widgets",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"private": true,
 	"license": "MIT",
 	"description": "A tray of small widgets beside a session's chat, which other plugins add to. It shows while the chat is the only view open.",

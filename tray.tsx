@@ -35,9 +35,12 @@ function Tray({ area, session }: { readonly area: RefObject<HTMLElement | null>;
 	if (element === undefined || widgets.length === 0) return null;
 	return createPortal(
 		<aside aria-label={t("tray")} className={styles.tray} onMouseDown={stop}>
-			{widgets.map((widget) => (
-				<Card key={widget.part} session={session} widget={widget} />
-			))}
+			<div className={styles.band} data-widgets-band="" />
+			<div className={styles.widgets}>
+				{widgets.map((widget) => (
+					<Section key={widget.part} session={session} widget={widget} />
+				))}
+			</div>
 		</aside>,
 		element,
 	);
@@ -48,13 +51,13 @@ function stop(event: SyntheticEvent): void {
 	event.stopPropagation();
 }
 
-function Card({ widget, session }: { readonly widget: Widget; readonly session: SessionId }) {
+function Section({ widget, session }: { readonly widget: Widget; readonly session: SessionId }) {
 	const { t } = useMessages(messages);
 	const text = useMessageText();
 	const heading = useId();
 	const { component: Content, icon: Icon, part, title } = widget;
 	return (
-		<section aria-labelledby={heading} className={styles.card} data-widget={part}>
+		<section aria-labelledby={heading} className={styles.widget} data-widget={part}>
 			<h2 className={styles.heading} id={heading}>
 				<Icon />
 				{text(title)}
